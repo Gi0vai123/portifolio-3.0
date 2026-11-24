@@ -4,115 +4,243 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Giovani Ribeiro Lima — Desenvolvedor Júnior</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=VT323&display=swap" rel="stylesheet">
+  <meta name="description" content="Portfólio de Giovani Ribeiro Lima, desenvolvedor júnior em São Paulo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="locked">
 
-  <section class="tv">
-    <div class="tela">
-      <h1>GIOVANI RIBEIRO LIMA</h1>
-      <p>DESENVOLVEDOR JÚNIOR</p>
-      <a href="#curriculo" class="botao">▶ VISITANTE</a>
+  <section id="tv">
+    <div class="tv-screen">
+      <canvas id="noise"></canvas>
+      <div class="tv-scanlines"></div>
+      <div class="tv-vignette"></div>
+      <div class="tv-glare"></div>
+
+      <div class="tv-content">
+        <p class="tv-channel">CH 03 <span class="tv-rec">● REC</span></p>
+        <h1 class="tv-title" data-text="GIOVANI RIBEIRO LIMA">GIOVANI RIBEIRO LIMA</h1>
+        <p class="tv-sub">DESENVOLVEDOR JÚNIOR</p>
+
+        <button id="btn-visitante" class="tv-btn" type="button">
+          <span class="tv-arrow">▶</span> VISITANTE
+        </button>
+
+        <p class="tv-hint">pressione o botão ou ENTER para ligar</p>
+      </div>
+
+      <p class="tv-clock" id="tv-clock">00:00:00</p>
     </div>
   </section>
 
-  <main id="curriculo">
+  <div id="site" aria-hidden="true">
 
-    <header>
-      <h1>Giovani Ribeiro Lima</h1>
-      <p class="cargo">Desenvolvedor Júnior</p>
-      <p>São Paulo, SP · Presencial, Remoto ou Híbrido</p>
-      <p>
-        <a href="mailto:giovaniribeirolima@gmail.com">giovaniribeirolima@gmail.com</a> ·
-        <a href="tel:+5511954930923">(11) 95493-0923</a>
-      </p>
-      <p>
-        <a href="https://linkedin.com/in/giovani-ribeiro-989267283" target="_blank">LinkedIn</a> ·
-        <a href="https://github.com/Gi0vai123" target="_blank">GitHub</a> ·
-        <a href="https://gi0vai123.itch.io" target="_blank">Itch.io</a> ·
-        <a href="https://behance.net/giovaniribeiro5" target="_blank">Behance</a>
-      </p>
+    <header class="nav">
+      <a href="#inicio" class="nav-logo">GRL<span>.</span></a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#formacao">Formação</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contato" class="nav-cta">Contato</a>
+      </nav>
     </header>
 
-    <section>
-      <h2>Resumo</h2>
-      <p>Desenvolvedor Júnior, cursando Análise e Desenvolvimento de Sistemas (conclusão prevista em 12/2026), com conhecimento em PHP, JavaScript, Vue.js, Node.js, HTML5, CSS3, SQL, MySQL e MongoDB, além de API REST, Programação Orientada a Objetos (POO) e versionamento com Git e GitHub. Participei, em equipe, do desenvolvimento do Meloon, aplicação em Rust com IA, login de usuário e banco de dados, e atuo como freelancer em design gráfico e UX/UI desde 2023. A experiência em atendimento internacional agregou comunicação clara, atenção a detalhes e raciocínio analítico na identificação de requisitos e na resolução de problemas técnicos. Em aprendizado contínuo de Python, Java, Rust e ethical hacking.</p>
-    </section>
+    <main>
+      <section id="inicio" class="hero">
+        <div class="container hero-inner">
+          <p class="hero-tag reveal"><span class="dot"></span> Disponível · Presencial, Remoto ou Híbrido</p>
+          <h1 class="hero-name reveal">Giovani<br><span>Ribeiro Lima</span></h1>
+          <p class="hero-role reveal">&gt; <span id="typed"></span><span class="caret">_</span></p>
+          <p class="hero-loc reveal">São Paulo, SP</p>
+          <div class="hero-actions reveal">
+            <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+            <a href="#contato" class="btn btn-ghost">Fale comigo</a>
+          </div>
+          <div class="hero-social reveal">
+            <a href="https://github.com/Gi0vai123" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://linkedin.com/in/giovani-ribeiro-989267283" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://gi0vai123.itch.io" target="_blank" rel="noopener">Itch.io</a>
+            <a href="https://behance.net/giovaniribeiro5" target="_blank" rel="noopener">Behance</a>
+          </div>
+        </div>
+        <a href="#sobre" class="scroll-down" aria-label="Rolar para baixo"><span></span></a>
+      </section>
 
-    <section>
-      <h2>Experiência</h2>
+      <section id="sobre" class="section">
+        <div class="container">
+          <h2 class="section-title reveal"><span>01.</span> Sobre mim</h2>
+          <div class="about-grid">
+            <div class="about-text reveal">
+              <p>Desenvolvedor Júnior, cursando <strong>Análise e Desenvolvimento de Sistemas</strong> (conclusão prevista em 12/2026), com conhecimento em PHP, JavaScript, Vue.js, Node.js, HTML5, CSS3, SQL, MySQL e MongoDB, além de API REST, Programação Orientada a Objetos (POO) e versionamento com Git e GitHub.</p>
+              <p>Participei, em equipe, do desenvolvimento do <strong>Meloon</strong>, aplicação em Rust com IA, login de usuário e banco de dados, e atuo como <strong>freelancer em design gráfico e UX/UI</strong> desde 2023.</p>
+              <p>A experiência em atendimento internacional agregou comunicação clara, atenção a detalhes e raciocínio analítico na identificação de requisitos e na resolução de problemas técnicos. Em aprendizado contínuo de Python, Java, Rust e ethical hacking.</p>
+            </div>
+            <div class="about-stats reveal">
+              <div class="stat"><strong>2022</strong><span>programando desde</span></div>
+              <div class="stat"><strong>2023</strong><span>freelancer em design e UX/UI</span></div>
+              <div class="stat"><strong>12/2026</strong><span>conclusão em ADS</span></div>
+              <div class="stat"><strong>EN</strong><span>inglês intermediário</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <h3>Freelancer — Design Gráfico e UX/UI</h3>
-      <p class="info">Autônomo · 01/2023 – Atualmente</p>
-      <ul>
-        <li>Criação de diversas peças gráficas para a EMEF Maurício Simão.</li>
-        <li>Desenvolvimento de cartões de visita, portfólios e banners para clientes diversos.</li>
-        <li>Aplicação de melhorias de UX/UI na estética de sites para clientes pagantes.</li>
-        <li>Motion graphics e panfletos no Canva reunidos no Behance: <a href="https://behance.net/giovaniribeiro5" target="_blank">behance.net/giovaniribeiro5</a></li>
-      </ul>
+      <section id="experiencia" class="section">
+        <div class="container">
+          <h2 class="section-title reveal"><span>02.</span> Experiência</h2>
+          <div class="timeline">
+            <article class="tl-item reveal">
+              <div class="tl-dot"></div>
+              <div class="tl-card">
+                <div class="tl-head">
+                  <h3>Freelancer — Design Gráfico e UX/UI</h3>
+                  <span class="tl-date">01/2023 – Atualmente</span>
+                </div>
+                <p class="tl-org">Autônomo</p>
+                <ul>
+                  <li>Criação de diversas peças gráficas para a EMEF Maurício Simão.</li>
+                  <li>Desenvolvimento de cartões de visita, portfólios e banners para clientes diversos.</li>
+                  <li>Aplicação de melhorias de UX/UI na estética de sites para clientes pagantes.</li>
+                  <li>Motion graphics e panfletos no Canva reunidos no Behance: <a href="https://behance.net/giovaniribeiro5" target="_blank" rel="noopener">behance.net/giovaniribeiro5</a></li>
+                </ul>
+              </div>
+            </article>
+            <article class="tl-item reveal">
+              <div class="tl-dot"></div>
+              <div class="tl-card">
+                <div class="tl-head">
+                  <h3>Atendimento ao Cliente — Telemarketing Internacional</h3>
+                  <span class="tl-date">06/2025 – 01/2026</span>
+                </div>
+                <p class="tl-org">Sercom</p>
+                <ul>
+                  <li>Atendi clientes europeus, resolvendo problemas de acesso à conta e questões relacionadas aos produtos da empresa.</li>
+                  <li>Identifiquei atitudes fraudulentas e tentativas de acesso de terceiros, preservando a segurança da conta do cliente.</li>
+                  <li>Comunicação clara e raciocínio analítico para diagnóstico rápido de problemas.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <h3>Atendimento ao Cliente — Telemarketing Internacional</h3>
-      <p class="info">Sercom · 06/2025 – 01/2026</p>
-      <ul>
-        <li>Atendi clientes europeus, resolvendo problemas de acesso à conta e questões relacionadas aos produtos da empresa.</li>
-        <li>Identifiquei atitudes fraudulentas e tentativas de acesso de terceiros, preservando a segurança da conta do cliente.</li>
-        <li>Comunicação clara e raciocínio analítico para diagnóstico rápido de problemas.</li>
-      </ul>
-    </section>
+      <section id="projetos" class="section">
+        <div class="container">
+          <h2 class="section-title reveal"><span>03.</span> Projetos</h2>
+          <div class="projects">
+            <article class="project project-featured reveal">
+              <p class="project-label">Projeto em destaque</p>
+              <h3>Meloon</h3>
+              <p>Aplicação desenvolvida em equipe com colegas de faculdade, utilizando Rust e integração com uma IA gratuita, com o objetivo de gerar receitas a partir dos ingredientes disponíveis pelo usuário.</p>
+              <p><strong>Funcionalidades atuais:</strong> resolução de receitas a partir dos ingredientes escolhidos, login de usuário e banco de dados totalmente funcional.</p>
+              <div class="tags"><span>Rust</span><span>IA</span><span>Banco de dados</span><span>Autenticação</span><span>Trabalho em equipe</span></div>
+            </article>
 
-    <section>
-      <h2>Projetos</h2>
-      <ul>
-        <li><strong>Meloon</strong> — aplicação desenvolvida em equipe com colegas de faculdade, utilizando Rust e integração com uma IA gratuita, com o objetivo de gerar receitas a partir dos ingredientes disponíveis pelo usuário.</li>
-        <li>Funcionalidades atuais: resolução de receitas a partir dos ingredientes escolhidos, login de usuário e banco de dados totalmente funcional.</li>
-        <li>Jogos publicados no <a href="https://gi0vai123.itch.io" target="_blank">itch.io</a>, desenvolvidos em GDScript (Godot).</li>
-        <li>Projetos pessoais e estudos de código disponíveis no GitHub: <a href="https://github.com/Gi0vai123" target="_blank">github.com/Gi0vai123</a></li>
-      </ul>
-    </section>
+            <article class="project reveal">
+              <div class="project-icon">🎮</div>
+              <h3>Jogos no Itch.io</h3>
+              <p>Jogos publicados no itch.io, desenvolvidos em GDScript com a engine Godot.</p>
+              <div class="tags"><span>Godot</span><span>GDScript</span></div>
+              <a class="project-link" href="https://gi0vai123.itch.io" target="_blank" rel="noopener">Jogar no itch.io →</a>
+            </article>
 
-    <section>
-      <h2>Formação</h2>
+            <article class="project reveal">
+              <div class="project-icon">💻</div>
+              <h3>Projetos no GitHub</h3>
+              <p>Projetos pessoais e estudos de código disponíveis no GitHub.</p>
+              <div class="tags"><span>PHP</span><span>JavaScript</span><span>Vue.js</span><span>Node.js</span></div>
+              <a class="project-link" href="https://github.com/Gi0vai123" target="_blank" rel="noopener">github.com/Gi0vai123 →</a>
+            </article>
 
-      <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
-      <p class="info">Unifecaf · 02/2024 – 12/2026 (previsão)</p>
-      <ul>
-        <li>Aprendizado de Java, Python e Rust para atuação em diferentes áreas de TI.</li>
-      </ul>
+            <article class="project reveal">
+              <div class="project-icon">🎨</div>
+              <h3>Design no Behance</h3>
+              <p>Motion graphics, panfletos, cartões de visita e peças gráficas para clientes.</p>
+              <div class="tags"><span>Canva</span><span>Photoshop</span><span>After Effects</span><span>Figma</span></div>
+              <a class="project-link" href="https://behance.net/giovaniribeiro5" target="_blank" rel="noopener">Ver no Behance →</a>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <h3>Desenvolvimento Web (PHP e JavaScript)</h3>
-      <p class="info">Escola de Programação CodeClass · 01/2022 – 12/2023</p>
-      <ul>
-        <li>Desenvolvimento de sites e aplicações web com PHP e JavaScript.</li>
-      </ul>
-    </section>
+      <section id="formacao" class="section">
+        <div class="container">
+          <h2 class="section-title reveal"><span>04.</span> Formação</h2>
+          <div class="edu-grid">
+            <article class="edu reveal">
+              <span class="edu-date">02/2024 – 12/2026 (previsão)</span>
+              <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
+              <p class="edu-org">Unifecaf</p>
+              <p>Aprendizado de Java, Python e Rust para atuação em diferentes áreas de TI.</p>
+            </article>
+            <article class="edu reveal">
+              <span class="edu-date">01/2022 – 12/2023</span>
+              <h3>Desenvolvimento Web (PHP e JavaScript)</h3>
+              <p class="edu-org">Escola de Programação CodeClass</p>
+              <p>Desenvolvimento de sites e aplicações web com PHP e JavaScript.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-    <section>
-      <h2>Habilidades Técnicas</h2>
-      <ul>
-        <li><strong>Linguagens:</strong> PHP, JavaScript, HTML5, CSS3</li>
-        <li><strong>Frameworks e bibliotecas:</strong> Vue.js, Node.js, Bootstrap</li>
-        <li><strong>Bancos de dados:</strong> SQL, MySQL, MongoDB</li>
-        <li><strong>Cloud e redes:</strong> AWS, Linux, TCP/IP, DNS, firewall</li>
-        <li><strong>Metodologias e conceitos:</strong> Ágeis (Scrum/Kanban), Programação Orientada a Objetos (POO), API REST</li>
-        <li><strong>Desenvolvimento de jogos:</strong> GDScript (Godot)</li>
-        <li><strong>Ferramentas:</strong> Figma, Jira, Trello, Git, GitHub, Postman, Nmap, Burp Suite</li>
-        <li><strong>Testes QA:</strong> testes manuais e automatizados</li>
-        <li><strong>Em aprendizado:</strong> Python, Java, React, Ethical Hacking (Red Team)</li>
-      </ul>
-    </section>
+      <section id="habilidades" class="section">
+        <div class="container">
+          <h2 class="section-title reveal"><span>05.</span> Habilidades técnicas</h2>
+          <div class="skills-grid">
+            <div class="skill-box reveal"><h4>Linguagens</h4><div class="chips"><span>PHP</span><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div></div>
+            <div class="skill-box reveal"><h4>Frameworks e bibliotecas</h4><div class="chips"><span>Vue.js</span><span>Node.js</span><span>Bootstrap</span></div></div>
+            <div class="skill-box reveal"><h4>Bancos de dados</h4><div class="chips"><span>SQL</span><span>MySQL</span><span>MongoDB</span></div></div>
+            <div class="skill-box reveal"><h4>Cloud e redes</h4><div class="chips"><span>AWS</span><span>Linux</span><span>TCP/IP</span><span>DNS</span><span>Firewall</span></div></div>
+            <div class="skill-box reveal"><h4>Metodologias e conceitos</h4><div class="chips"><span>Scrum</span><span>Kanban</span><span>POO</span><span>API REST</span></div></div>
+            <div class="skill-box reveal"><h4>Desenvolvimento de jogos</h4><div class="chips"><span>GDScript</span><span>Godot</span></div></div>
+            <div class="skill-box reveal"><h4>Ferramentas</h4><div class="chips"><span>Figma</span><span>Jira</span><span>Trello</span><span>Git</span><span>GitHub</span><span>Postman</span><span>Nmap</span><span>Burp Suite</span></div></div>
+            <div class="skill-box reveal"><h4>Testes QA</h4><div class="chips"><span>Testes manuais</span><span>Testes automatizados</span></div></div>
+            <div class="skill-box skill-learning reveal"><h4>Em aprendizado</h4><div class="chips"><span>Python</span><span>Java</span><span>Rust</span><span>React</span><span>Ethical Hacking (Red Team)</span></div></div>
+          </div>
 
-    <section>
-      <h2>Idiomas e Habilidades Complementares</h2>
-      <p><strong>Idiomas:</strong> Português (nativo), Inglês (intermediário — leitura, escrita e conversação).</p>
-      <p><strong>Complementares:</strong> Photoshop, After Effects, pacote Office, Canva, modelagem 3D (Blender).</p>
-    </section>
+          <div class="extra-grid">
+            <div class="extra reveal">
+              <h4>Idiomas</h4>
+              <div class="lang"><span>Português</span><em>Nativo</em><div class="bar"><i style="width:100%"></i></div></div>
+              <div class="lang"><span>Inglês</span><em>Intermediário — leitura, escrita e conversação</em><div class="bar"><i style="width:60%"></i></div></div>
+            </div>
+            <div class="extra reveal">
+              <h4>Habilidades complementares</h4>
+              <div class="chips"><span>Photoshop</span><span>After Effects</span><span>Pacote Office</span><span>Canva</span><span>Modelagem 3D (Blender)</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  </main>
+      <section id="contato" class="section contact">
+        <div class="container">
+          <h2 class="section-title reveal"><span>06.</span> Contato</h2>
+          <p class="contact-lead reveal">Vamos trabalhar juntos? Estou disponível para vagas presenciais, remotas ou híbridas.</p>
+          <div class="contact-grid">
+            <a class="contact-card reveal" href="mailto:giovaniribeirolima@gmail.com"><small>E-mail</small><span>giovaniribeirolima@gmail.com</span></a>
+            <a class="contact-card reveal" href="tel:+5511954930923"><small>Telefone</small><span>(11) 95493-0923</span></a>
+            <a class="contact-card reveal" href="https://linkedin.com/in/giovani-ribeiro-989267283" target="_blank" rel="noopener"><small>LinkedIn</small><span>giovani-ribeiro-989267283</span></a>
+            <a class="contact-card reveal" href="https://github.com/Gi0vai123" target="_blank" rel="noopener"><small>GitHub</small><span>Gi0vai123</span></a>
+            <a class="contact-card reveal" href="https://gi0vai123.itch.io" target="_blank" rel="noopener"><small>Itch.io</small><span>gi0vai123.itch.io</span></a>
+            <a class="contact-card reveal" href="https://behance.net/giovaniribeiro5" target="_blank" rel="noopener"><small>Behance</small><span>giovaniribeiro5</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
 
-  <footer>
-    <p>© 2026 Giovani Ribeiro Lima</p>
-  </footer>
+    <footer class="footer">
+      <p>© <span id="year"></span> Giovani Ribeiro Lima · São Paulo, SP</p>
+      <button id="btn-tv" class="footer-tv" type="button">⏻ voltar para a TV</button>
+    </footer>
+  </div>
 
+  <script src="script.js"></script>
 </body>
 </html>
