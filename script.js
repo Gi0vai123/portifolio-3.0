@@ -52,7 +52,6 @@ function enterSite() {
     site.classList.add('on');
     window.scrollTo(0, 0);
     startTyping();
-    setTimeout(revealVisible, 850);
   }, 750);
 }
 
@@ -76,6 +75,7 @@ const roles = [
   'Desenvolvedor Júnior',
   'PHP · JavaScript · Vue.js · Node.js',
   'Designer Gráfico & UX/UI',
+  'Artista 3D no Blender',
   'Game dev com Godot',
   'Estudante de ADS na Unifecaf',
 ];
@@ -101,20 +101,6 @@ function startTyping() {
   step();
 }
 
-const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-function revealVisible() {
-  reveals.forEach((el) => observer.observe(el));
-}
-
 const nav = document.querySelector('.nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 30);
@@ -136,3 +122,20 @@ links.querySelectorAll('a').forEach((a) => {
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+const filters = document.querySelectorAll('.work-filter');
+const works = document.querySelectorAll('.work');
+
+filters.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const cat = btn.dataset.filter;
+    filters.forEach((b) => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+    });
+    works.forEach((w) => {
+      const show = cat === 'all' || w.dataset.cat.split(' ').includes(cat);
+      w.classList.toggle('hidden', !show);
+    });
+  });
+});
